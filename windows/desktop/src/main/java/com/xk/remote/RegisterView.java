@@ -35,7 +35,7 @@ final class RegisterView extends AuthViewBase {
         Ui.Kicker kicker = new Ui.Kicker("创建账号");
         AuthKit.full(formBox, kicker, W, 18);
         AuthKit.gap(formBox, 4);
-        JLabel title = Brand.brandLabel("加入妍宇远程", 30f, Theme.INK);
+        JLabel title = Brand.brandLabel("加入依宇远程", 30f, Theme.INK);
         AuthKit.full(formBox, title, W, 42);
         JLabel desc = Ui.label("只需几步，轻松连接你的每一台设备。", Theme.ui(11.5f), Theme.MUTED);
         AuthKit.full(formBox, desc, W, 20);

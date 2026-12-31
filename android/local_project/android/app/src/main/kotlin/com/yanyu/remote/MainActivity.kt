@@ -589,7 +589,7 @@ class MainActivity : FlutterActivity() {
                 return
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
-                result.error("NEED_PERMISSION", "请先允许“妍宇远程”安装未知来源应用", null)
+                result.error("NEED_PERMISSION", "请先允许“依宇远程”安装未知来源应用", null)
                 return
             }
             val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)

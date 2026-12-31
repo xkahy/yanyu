@@ -57,7 +57,7 @@ import java.util.Set;
 /**
  * Non-modal file-transfer window opened from the session toolbar 「文件」 button.
  * Browses the host (whole machine by default: drive list / absolute "C:/..." paths; or the restricted shared
- * folder), downloads files into &lt;Downloads&gt;\妍宇远程\, uploads a chosen local file into the current directory,
+ * folder), downloads files into &lt;Downloads&gt;\依宇远程\, uploads a chosen local file into the current directory,
  * and previews images/text in-panel via the same fs_dl protocol (bytes stay in memory, no download copy).
  * UI callbacks arrive from the DataChannel thread and are marshalled to the EDT here.
  */
@@ -254,7 +254,7 @@ final class FileSharePanel extends JDialog {
         uploadBtn = barButton("上传到此处", "fileShareUpload", "plus");
         upBtn.setToolTipText("返回上一级目录");
         refreshBtn.setToolTipText("重新读取当前目录");
-        downloadBtn.setToolTipText("下载选中的文件到 下载\\妍宇远程\\");
+        downloadBtn.setToolTipText("下载选中的文件到 下载\\依宇远程\\");
         previewBtn.setToolTipText("在线预览：图片 ≤10MB、文本前 256KB；音视频缓存到临时目录并用系统播放器打开；其它类型提示下载");
         uploadBtn.setToolTipText("选择本机文件并上传到当前目录");
         upBtn.addActionListener(e -> { if (currentParent != null) navigate(currentParent); });

@@ -1,4 +1,4 @@
-// 妍宇远程 Windows 安装程序 / 卸载程序 (single-file exe, .NET Framework 4.x, C# 5 compatible).
+// 依宇远程 Windows 安装程序 / 卸载程序 (single-file exe, .NET Framework 4.x, C# 5 compatible).
 // The application payload zip (top-level folder 妍宇远程-Windows\) is embedded as a managed resource
 // named "YanYuRemote.payload.zip". Build with build_installer.ps1:
 //   csc /target:winexe /codepage:65001 /resource:payload.zip,YanYuRemote.payload.zip ...
@@ -614,9 +614,9 @@ namespace YanYuRemoteSetup
                 TightenInstallDirAcl(installDir);
                 StopAndWait();
                 DeleteAndWait();
-                int rc = Sc("create " + SvcName + " binPath= \"\\\"" + exe + "\\\"\" start= auto DisplayName= \"妍宇远程安全桌面服务\"");
+                int rc = Sc("create " + SvcName + " binPath= \"\\\"" + exe + "\\\"\" start= auto DisplayName= \"依宇远程安全桌面服务\"");
                 if (rc != 0) { Log.Write("[svc] ERROR sc create failed rc=" + rc + "（服务未安装：锁屏/UAC 远程不可用）"); return false; }
-                Sc("description " + SvcName + " \"妍宇远程 安全桌面/锁屏与 UAC 画面采集及输入服务\"");
+                Sc("description " + SvcName + " \"依宇远程 安全桌面/锁屏与 UAC 画面采集及输入服务\"");
                 Sc("failure " + SvcName + " reset= 86400 actions= restart/5000/restart/10000/restart/30000");
                 int st = Sc("start " + SvcName);
                 bool running = false;
@@ -1871,7 +1871,7 @@ namespace YanYuRemoteSetup
                 }
             }
 
-            Ui.Text(g, "妍宇远程", Ui.Wordmark(29f), Color.White, new Rectangle(78, 34, 200, 38),
+            Ui.Text(g, "依宇远程", Ui.Wordmark(29f), Color.White, new Rectangle(78, 34, 200, 38),
                 TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
 
             Ui.Text(g, Heading1, Ui.Font(24f, FontStyle.Bold), Color.White, new Rectangle(30, 114, 236, 34),
@@ -2033,7 +2033,7 @@ namespace YanYuRemoteSetup
             body.Controls.Add(shortcutInfo);
 
             launchCheck = new UiCheckBox();
-            launchCheck.Title = "安装完成后启动妍宇远程";
+            launchCheck.Title = "安装完成后启动依宇远程";
             launchCheck.Subtitle = args.NoLaunch ? "已通过 /NoLaunch 关闭自动启动" : "安装结束后直接打开客户端";
             launchCheck.Checked = !args.NoLaunch;
             launchCheck.Enabled = !args.NoLaunch;
@@ -2063,7 +2063,7 @@ namespace YanYuRemoteSetup
             body.Controls.Add(bar);
 
             runCheck = new UiCheckBox();
-            runCheck.Title = "运行 妍宇远程";
+            runCheck.Title = "运行 依宇远程";
             runCheck.Subtitle = "完成后自动打开客户端";
             runCheck.Checked = !args.NoLaunch;
             runCheck.Bounds = new Rectangle(ContentX, 256, ContentW, 50);
@@ -2122,7 +2122,7 @@ namespace YanYuRemoteSetup
                 if (args.UiPreview == "progress")
                 {
                     currentPct = 64;
-                    currentStatus = "正在解压 妍宇远程（38 个文件）...";
+                    currentStatus = "正在解压 依宇远程（38 个文件）...";
                     etaText = "预计还需约 8 秒";
                     bar.Value = currentPct;
                     SetPage(Page.Progress);
@@ -2482,7 +2482,7 @@ namespace YanYuRemoteSetup
         private void PaintLocation(Graphics g)
         {
             Ui.DrawStepper(g, 0, false, Steps);
-            Ui.DrawTitle(g, "安装妍宇远程", "选一个合适的位置，几秒钟就能装好。", Ui.Ink);
+            Ui.DrawTitle(g, "安装依宇远程", "选一个合适的位置，几秒钟就能装好。", Ui.Ink);
 
             Ui.Text(g, "安装到", Ui.Font(12f, FontStyle.Bold), Ui.Ink2, new Rectangle(ContentX, 156, 300, 18),
                 TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
@@ -2530,7 +2530,7 @@ namespace YanYuRemoteSetup
             }
 
             // legal + buttons
-            Ui.Text(g, "继续即表示你已阅读并同意\r\n《妍宇远程用户协议》", Ui.Font(12f, FontStyle.Regular), Ui.Muted,
+            Ui.Text(g, "继续即表示你已阅读并同意\r\n《依宇远程用户协议》", Ui.Font(12f, FontStyle.Regular), Ui.Muted,
                 new Rectangle(ContentX, 526, 252, 38), TextFormatFlags.Left | TextFormatFlags.Top);
         }
 
@@ -2589,7 +2589,7 @@ namespace YanYuRemoteSetup
         private void PaintFinish(Graphics g)
         {
             Ui.DrawStepper(g, 2, false, Steps);
-            Ui.DrawTitle(g, "安装完成", "妍宇远程已安装到以下位置，可以开始使用了。", Ui.Ink);
+            Ui.DrawTitle(g, "安装完成", "依宇远程已安装到以下位置，可以开始使用了。", Ui.Ink);
 
             Ui.FillRound(g, new RectangleF(ContentX, 160, ContentW, 72), 16f, Ui.Surface2);
             Ui.StrokeRound(g, ContentX + 0.5f, 160.5f, ContentW - 1f, 71f, 16f, Ui.Line, 1f);
@@ -3013,7 +3013,7 @@ namespace YanYuRemoteSetup
         private void PaintConfirm(Graphics g)
         {
             Ui.DrawStepper(g, 0, false, Steps);
-            Ui.DrawTitle(g, "卸载妍宇远程", "卸载会移除程序文件、快捷方式和卸载信息。", Ui.Ink);
+            Ui.DrawTitle(g, "卸载依宇远程", "卸载会移除程序文件、快捷方式和卸载信息。", Ui.Ink);
 
             Ui.FillRound(g, new RectangleF(ContentX, 158, ContentW, 72), 16f, Ui.Surface2);
             Ui.StrokeRound(g, ContentX + 0.5f, 158.5f, ContentW - 1f, 71f, 16f, Ui.Line, 1f);
@@ -3078,7 +3078,7 @@ namespace YanYuRemoteSetup
                 new Rectangle(ContentX + 68, 200, ContentW - 84, 20),
                 TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
 
-            Ui.Text(g, "感谢使用妍宇远程。", Ui.Font(12f, FontStyle.Regular), Ui.Muted,
+            Ui.Text(g, "感谢使用依宇远程。", Ui.Font(12f, FontStyle.Regular), Ui.Muted,
                 new Rectangle(ContentX, 260, ContentW, 20), TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
         }
 

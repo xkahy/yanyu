@@ -16,7 +16,7 @@ import java.awt.image.BufferedImage;
 import java.io.InputStream;
 import java.util.List;
 
-/** Official brand assets bundled in the jar: logo.png + MaShanZheng script font for 「妍宇」. */
+/** Official brand assets bundled in the jar: logo.png + MaShanZheng script font for 「依宇」. */
 public final class Brand {
     private Brand() {}
 
@@ -37,7 +37,7 @@ public final class Brand {
             script = new Font("KaiTi", Font.PLAIN, 24);
         } else {
             // Register with the graphics environment so StyledDocument/HTML text panes (agreement lines that
-            // contain 妍宇) can resolve the "Ma Shan Zheng" font family too.
+            // contain 依宇) can resolve the "Ma Shan Zheng" font family too.
             try { java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(script); } catch (Throwable ignore) { }
         }
     }
@@ -89,12 +89,12 @@ public final class Brand {
 
     public static Font bold(float size) { return new Font("Microsoft YaHei UI", Font.BOLD, Math.round(size)); }
 
-    /** Brand wordmark: all four characters 「妍宇远程」 in the Ma Shan Zheng calligraphy font. */
+    /** Brand wordmark: all four characters 「依宇远程」 in the Ma Shan Zheng calligraphy font. */
     public static JComponent wordmark(float scriptSize, float ignoredSansSize, Color ink, Color ignoredSansColor) {
         JPanel p = new JPanel();
         p.setOpaque(false);
         p.setLayout(new BoxLayout(p, BoxLayout.X_AXIS));
-        JLabel a = new JLabel("妍宇远程");
+        JLabel a = new JLabel("依宇远程");
         a.setFont(scriptFont(scriptSize));
         a.setForeground(ink);
         p.add(a);
@@ -110,7 +110,7 @@ public final class Brand {
         return l;
     }
 
-    /** JOptionPane-friendly multiline text, fully in the calligraphy font, for dialogs mentioning 妍宇. */
+    /** JOptionPane-friendly multiline text, fully in the calligraphy font, for dialogs mentioning 依宇. */
     public static JLabel dialogLabel(String text, float size) {
         String html = (text == null ? "" : text)
             .replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

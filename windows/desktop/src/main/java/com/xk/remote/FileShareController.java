@@ -163,11 +163,11 @@ final class FileShareController {
 
     void clearListener(Listener l) { if (listener == l) listener = null; }
 
-    /** Folder downloads are saved to: -Dxk.fileshare.downloads, else &lt;user.home&gt;\Downloads\妍宇远程. */
+    /** Folder downloads are saved to: -Dxk.fileshare.downloads, else &lt;user.home&gt;\Downloads\依宇远程. */
     static File downloadsDir() {
         String p = System.getProperty("xk.fileshare.downloads");
         if (p != null && !p.trim().isEmpty()) return new File(p.trim());
-        return new File(new File(System.getProperty("user.home", "."), "Downloads"), "妍宇远程");
+        return new File(new File(System.getProperty("user.home", "."), "Downloads"), "依宇远程");
     }
 
     /**
@@ -583,7 +583,7 @@ final class FileShareController {
         else notifyProgress(id, false, finalName, 0, size);
     }
 
-    /** Creates the local .part file (Downloads\妍宇远程, unique "name (n)" when needed). Returns an error or null. */
+    /** Creates the local .part file (Downloads\依宇远程, unique "name (n)" when needed). Returns an error or null. */
     private String initDownloadLocked(Download d, String rawName, long size) {
         File dir = downloadsDir();
         if (!dir.exists() && !dir.mkdirs() && !dir.isDirectory()) return "无法创建下载目录: " + dir;

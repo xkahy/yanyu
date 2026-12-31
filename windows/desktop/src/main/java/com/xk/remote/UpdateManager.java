@@ -210,7 +210,7 @@ final class UpdateManager {
             "  Start-Sleep -Milliseconds 500\n" +
             "  $zip = '" + psq(zip.getAbsolutePath()) + "'\n" +
             "  $dir = '" + psq(installDir.getAbsolutePath()) + "'\n" +
-            "  try { Get-Process -Name '妍宇远程' -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($dir, [System.StringComparison]::OrdinalIgnoreCase) } | Stop-Process -Force -ErrorAction SilentlyContinue } catch {}\n" +
+            "  try { Get-Process -Name '依宇远程' -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($dir, [System.StringComparison]::OrdinalIgnoreCase) } | Stop-Process -Force -ErrorAction SilentlyContinue } catch {}\n" +
             "  Start-Sleep -Milliseconds 400\n" +
             // 1.7.26: stop the LocalSystem service + helper BEFORE replacing files (they lock YanYuRemoteSvc.exe / yy_secure_helper.exe)
             "  $sc = Join-Path $env:SystemRoot 'System32\\sc.exe'\n" +

@@ -2,7 +2,7 @@
   "name": "xk-signal",
   "version": "1.0.0",
   "private": true,
-  "description": "YanYu Remote signaling relay (device registry + WebRTC signaling relay)",
+  "description": "Yiyu Remote signaling relay (device registry + WebRTC signaling relay)",
   "main": "server.js",
   "dependencies": {
     "ws": "^8.18.0"

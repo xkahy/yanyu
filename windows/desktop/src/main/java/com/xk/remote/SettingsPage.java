@@ -472,7 +472,7 @@ final class SettingsPage extends JPanel {
         body.setOpaque(false);
         body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
         body.add(Box.createVerticalStrut(8));
-        body.add(settingRow("开机自启", "登录 Windows 后自动启动妍宇远程", autoSwitch));
+        body.add(settingRow("开机自启", "登录 Windows 后自动启动依宇远程", autoSwitch));
         body.add(Ui.hline(Theme.LINE));
         body.add(settingRow("默认画质", "发起会话时使用，连接后仍可切换", qualityBtn));
         body.add(Ui.hline(Theme.LINE));
@@ -551,7 +551,7 @@ final class SettingsPage extends JPanel {
         texts.setOpaque(false);
         texts.setLayout(new BoxLayout(texts, BoxLayout.Y_AXIS));
         JLabel t = Ui.label(title, Theme.bold(12f), Theme.INK);
-        JLabel d = desc != null && desc.contains("妍宇") ? Brand.brandLabel(desc, 11.5f, Theme.MUTED) : Ui.label(desc, Theme.ui(10f), Theme.MUTED);
+        JLabel d = desc != null && desc.contains("依宇") ? Brand.brandLabel(desc, 11.5f, Theme.MUTED) : Ui.label(desc, Theme.ui(10f), Theme.MUTED);
         t.setAlignmentX(LEFT_ALIGNMENT); d.setAlignmentX(LEFT_ALIGNMENT);
         texts.add(t); texts.add(Box.createVerticalStrut(2)); texts.add(d);
         row.add(texts, BorderLayout.CENTER);

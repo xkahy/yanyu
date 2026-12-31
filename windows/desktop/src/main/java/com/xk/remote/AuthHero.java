@@ -44,7 +44,7 @@ final class AuthHero extends JPanel {
         wm.add(Brand.wordmark(29f, 19f, Theme.INK, new Color(0x2A2E4A)));
         wm.setAlignmentX(LEFT_ALIGNMENT);
         names.add(wm);
-        JLabel en = Ui.label("YanYu Remote", Theme.bold(9.5f), new Color(0x8A93A6));
+        JLabel en = Ui.label("Yiyu Remote", Theme.bold(9.5f), new Color(0x8A93A6));
         en.setAlignmentX(LEFT_ALIGNMENT);
         names.add(Box.createVerticalStrut(3));
         names.add(en);

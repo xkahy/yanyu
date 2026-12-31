@@ -64,7 +64,7 @@ final class Agreement {
     }
 
     /**
-     * Read-only text pane showing the full agreement, preserving every line and newline. Lines containing 「妍宇」
+     * Read-only text pane showing the full agreement, preserving every line and newline. Lines containing 「依宇」
      * use the brand calligraphy font for the whole line (all agreement glyphs are included in the bundled subset);
      * other lines use the regular UI font for comfortable legal reading.
      */
@@ -81,7 +81,7 @@ final class Agreement {
         for (int i = 0; i < lines.length; i++) {
             String line = lines[i];
             SimpleAttributeSet attr = new SimpleAttributeSet();
-            boolean brand = line.contains("妍宇");
+            boolean brand = line.contains("依宇");
             if (brand) {
                 StyleConstants.setFontFamily(attr, Brand.scriptFont(14f).getFamily());
                 StyleConstants.setFontSize(attr, 15);

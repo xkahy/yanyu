@@ -27,7 +27,7 @@ final class LoginView extends AuthViewBase {
 
         JLabel title = Ui.label("欢迎回来", Theme.bold(29f), Theme.INK);
         AuthKit.full(formBox, title, W, 42);
-        JLabel desc = Brand.brandLabel("登录你的妍宇远程账号，继续连接设备。", 13.5f, Theme.MUTED);
+        JLabel desc = Brand.brandLabel("登录你的依宇远程账号，继续连接设备。", 13.5f, Theme.MUTED);
         AuthKit.full(formBox, desc, W, 24);
         AuthKit.gap(formBox, 16);
 

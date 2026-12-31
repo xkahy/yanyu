@@ -99,7 +99,7 @@ final class ShellView extends JPanel {
         wm.add(Brand.wordmark(27f, 16f, Theme.INK, Theme.INK));
         wm.setAlignmentX(LEFT_ALIGNMENT);
         names.add(wm);
-        JLabel en = Ui.label("YanYu Remote", Theme.bold(9f), Theme.FAINT);
+        JLabel en = Ui.label("Yiyu Remote", Theme.bold(9f), Theme.FAINT);
         en.setAlignmentX(LEFT_ALIGNMENT);
         names.add(Box.createVerticalStrut(2));
         names.add(en);

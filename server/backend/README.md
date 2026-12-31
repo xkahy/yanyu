@@ -1,4 +1,4 @@
-# yanyud · 妍宇远程 Go 后端（+ xk-signal 配套改动）
+# yanyud · 依宇远程 Go 后端（+ xk-signal 配套改动）
 
 负责目录：`server/backend`（Go 1.24.4，模块 `yanyud`，**只使用标准库**，零第三方依赖）与 `server/signal`（Node 信令/保活，配套多用户改动）。接口字段以 `server\docs\CONTRACT.md` 第 2 节为基础，本文档与 [DEPLOY.md](DEPLOY.md) 记录后续增量（多用户隔离、端口池、超管后台）。部署见 [DEPLOY.md](DEPLOY.md)。
 

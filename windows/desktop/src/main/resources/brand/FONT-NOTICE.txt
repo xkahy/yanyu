@@ -5,5 +5,5 @@ Project: https://fonts.google.com/specimen/Ma+Shan+Zheng
 License: https://openfontlicense.org
 
 MaShanZheng-Subset.ttf was produced locally (fontTools) from the official
-Google Fonts TTF for the YanYu Remote desktop UI, keeping the characters used
+Google Fonts TTF for the Yiyu Remote desktop UI, keeping the characters used
 by the interface.

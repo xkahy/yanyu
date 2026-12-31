@@ -424,7 +424,7 @@ public final class Ui {
                 p.moveTo(4.0, y + 8.6); p.lineTo(7.2, y + 11.6); p.lineTo(12.8, y + 5.4);
                 g2.draw(p);
             }
-            g2.setFont(getFont()); // callers may set a brand/calligraphy font (e.g. agreement checkbox containing 妍宇)
+            g2.setFont(getFont()); // callers may set a brand/calligraphy font (e.g. agreement checkbox containing 依宇)
             g2.setColor(textColor);
             FontMetrics fm = g2.getFontMetrics();
             g2.drawString(getText(), box + 6, (getHeight() - fm.getHeight()) / 2 + fm.getAscent());

@@ -1,4 +1,4 @@
-// 1.7.21 妍宇远程 Winlogon 安全桌面助手 yy_secure_helper.exe
+// 1.7.21 依宇远程 Winlogon 安全桌面助手 yy_secure_helper.exe
 // Started by YanYuRemoteSvc.exe with a SYSTEM token, SessionId = active console session and lpDesktop="Winlogon".
 // Captures the current (secure) desktop with GDI BitBlt + StretchBlt (<=960x540 @ 30 fps target, 5 Mbps, GOP 1s, 1.7.41), encodes CPU NV12 ->
 // H.264 with the Media Foundation software "Microsoft H264 Video Encoder MFT" (Annex-B), writes AU frames to stdout:

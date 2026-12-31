@@ -13,7 +13,7 @@ import java.awt.geom.RoundRectangle2D;
 import java.net.URI;
 import java.util.Locale;
 
-/** Shared visual tokens for the YanYu Remote desktop UI (light theme, purple/blue accent). */
+/** Shared visual tokens for the Yiyu Remote desktop UI (light theme, purple/blue accent). */
 public final class Theme {
     private Theme() {}
 

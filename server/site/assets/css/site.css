@@ -1,5 +1,5 @@
 /* ============================================================
-   妍宇远程 · 官网
+   依宇远程 · 官网
    Design tokens: design tokens source (light theme)
    #5B4BD7 primary · #F6F7FB page · white cards · 20px radius
    Typography minimum: 12px
@@ -126,7 +126,7 @@ footer[id] { scroll-margin-top: calc(var(--header-h) + 18px); }
 }
 .skip-link:focus { transform: translateY(0); }
 
-/* 品牌字标：书法体只写“妍宇远程”四个字 */
+/* 品牌字标：书法体只写“依宇远程”四个字 */
 .wordmark {
   font-family: var(--font-brush);
   font-weight: 400;

@@ -1,4 +1,4 @@
-// 妍宇远程 · 手机端（Android 控制端）视觉主题
+// 依宇远程 · 手机端（Android 控制端）视觉主题
 // 对应视觉稿：ui_mockup_mobile\style.css
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -222,7 +222,7 @@ class YYLogo extends StatelessWidget {
   }
 }
 
-/// 书法体「妍宇远程」四字字标（全书法体，字体见 assets/fonts/MaShanZheng-Subset.ttf）。
+/// 书法体「依宇远程」四字字标（全书法体，字体见 assets/fonts/MaShanZheng-Subset.ttf）。
 class YYWordmark extends StatelessWidget {
   const YYWordmark({super.key, this.brushSize = 27, this.hero = false});
 
@@ -232,7 +232,7 @@ class YYWordmark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      '妍宇远程',
+      '依宇远程',
       maxLines: 1,
       softWrap: false,
       style: TextStyle(

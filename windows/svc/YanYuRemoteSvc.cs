@@ -1,4 +1,4 @@
-// 1.7.22 妍宇远程安全桌面服务 YanYuRemoteSvc.exe (LocalSystem Windows service)
+// 1.7.22 依宇远程安全桌面服务 YanYuRemoteSvc.exe (LocalSystem Windows service)
 // 1.7.22 fixes (REVIEW_1.7.21_service.md):
 //  - P0-2: session 0 cannot OpenInputDesktop the console session -> use WTSQuerySessionInformation(WTSSessionInfoEx)
 //    lock state of the active console session OR secure_begin/secure_end reported by the host app (user session, which
@@ -383,7 +383,7 @@ namespace YanYuRemoteSvc
                     try { sess = Process.GetProcessById((int)pid).SessionId; } catch { }
                     bool allowedName = string.Equals(name, "java.exe", StringComparison.OrdinalIgnoreCase)
                         || string.Equals(name, "javaw.exe", StringComparison.OrdinalIgnoreCase)
-                        || name == "妍宇远程.exe" || string.Equals(name, "YanYuRemote.exe", StringComparison.OrdinalIgnoreCase);
+                        || name == "依宇远程.exe" || string.Equals(name, "YanYuRemote.exe", StringComparison.OrdinalIgnoreCase);
                     if (!allowedName || sess != curSession || curSession < 0)
                     {
                         Log.W("[svc] rejected ipc client pid=" + pid + " exe=" + exe + " session=" + sess + " (allowed=host app in session " + curSession + ")");

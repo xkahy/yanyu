@@ -1,4 +1,4 @@
-// Windows Graphics Capture (WGC) helper for 妍宇远程. Built by csc with WinRT projection (WinMetadata + System.Runtime.WindowsRuntime).
+// Windows Graphics Capture (WGC) helper for 依宇远程. Built by csc with WinRT projection (WinMetadata + System.Runtime.WindowsRuntime).
 // Publishes BGRA frames into the same 64-byte-header + 3-slot named shared memory format as dxgi_capture.exe.
 // Java (DxgiScreenCapturer in wgc mode) maps it and converts BGRA -> I420. Pointer is not captured (cursor sent separately).
 using System;

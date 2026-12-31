@@ -1,6 +1,6 @@
-# 妍宇远程 · 项目总后台（超级管理员后台）
+# 依宇远程 · 项目总后台（超级管理员后台）
 
-纯静态页面：**无构建工具、无 npm 依赖、无外网 CDN**。浅色妍宇风格（视觉 token 对齐 `ui_mockup_mobile/style.css`，官方 logo + 书法体字标），原生 JS + `fetch`；保活进程的「查看 / 操作」查看器使用本地 vendored 的 **guacamole-common-js 1.5.4**。
+纯静态页面：**无构建工具、无 npm 依赖、无外网 CDN**。浅色依宇风格（视觉 token 对齐 `ui_mockup_mobile/style.css`，官方 logo + 书法体字标），原生 JS + `fetch`；保活进程的「查看 / 操作」查看器使用本地 vendored 的 **guacamole-common-js 1.5.4**。
 
 - 负责人：admin-dev
 - 本机目录：`server\superadmin-web\`
@@ -18,7 +18,7 @@ superadmin-web/
 │                                #   + 重置密码弹窗 + 保活查看器全屏覆盖层 + 软件版本上传表单
 ├─ assets/
 │  ├─ app.js                     # 全部交互逻辑（无依赖）：列表/操作/分页 + 保活查看器（guacamole-common-js）+ 版本上传/发布
-│  ├─ style.css                  # 浅色妍宇风格、响应式 + 深色查看器外壳
+│  ├─ style.css                  # 浅色依宇风格、响应式 + 深色查看器外壳
 │  ├─ logo.svg / favicon.svg     # 官方 logo / favicon（复制自 admin-web/assets）
 │  ├─ MaShanZheng-Subset.ttf     # 书法字标字体（复制自 admin-web/assets）
 │  └─ vendor/

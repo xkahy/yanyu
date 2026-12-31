@@ -1,4 +1,4 @@
-# 妍宇远程 —— coturn 配置示例（STUN + TURN，UDP/TCP 3478）
+# 依宇远程 —— coturn 配置示例（STUN + TURN，UDP/TCP 3478）
 # 复制为 /etc/turnserver.conf，按实际环境修改；不要提交真实凭据。
 # 说明：1:1 NAT 的 VPS 上 listening-ip 可写内网地址，external-ip=公网/内网。
 

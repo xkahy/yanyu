@@ -12,7 +12,7 @@ import java.io.FileOutputStream;
 import java.io.PrintStream;
 
 /**
- * YanYu Remote desktop entry point (Windows, Java 17 Swing).
+ * Yiyu Remote desktop entry point (Windows, Java 17 Swing).
  * Runs the local host (被控端), the controller engine, WebRTC audio/video, the RDP keepalive helper
  * and the new light-theme UI. CLI switches: --selftest, --auto-connect ID CODE, --ui-smoke DIR.
  */
@@ -119,7 +119,7 @@ public class Main {
                 System.err.println("[" + now() + "] UNCAUGHT on " + t.getName() + ": " + e);
                 e.printStackTrace(System.err);
             });
-            System.out.println("[" + now() + "] ===== 妍宇远程 desktop start (UI v2), java=" + System.getProperty("java.version") + " ===== ");
+            System.out.println("[" + now() + "] ===== 依宇远程 desktop start (UI v2), java=" + System.getProperty("java.version") + " ===== ");
         } catch (Exception ignore) { }
     }
 

@@ -1,4 +1,4 @@
-# 妍宇远程（YanYu Remote）— WebRTC 版源码
+# 依宇远程（Yiyu Remote）— WebRTC 版源码
 
 一套远程桌面软件：Windows 被控端/控制端 + Android 控制端，基于标准 WebRTC 传输视频、音频和数据通道；包含配套服务端（Go 后端、Node 信令、管理后台、官网、TURN、访问网关）。
 

@@ -1,4 +1,4 @@
-﻿# Builds the YanYu Remote Windows installer exe (WinForms, .NET Framework 4 csc) with the app-image zip
+# Builds the Yiyu Remote Windows installer exe (WinForms, .NET Framework 4 csc) with the app-image zip
 # embedded as a managed resource: dist\YanYuRemote-Setup-<version>.exe
 #
 # Usage:

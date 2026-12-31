@@ -91,28 +91,28 @@ final class UiSmoke {
         }
         check(agrText != null && agrText.isShowing() && agrDoc.equals(Agreement.text()),
             "协议全文可滚动显示且与嵌入的 AGREEMENT.txt 完全一致（原样/换行保持，len=" + agrDoc.length() + "）");
-        check(Agreement.text().contains("妍宇远程 用户协议") && Agreement.text().contains("版本：1.0 ｜ 生效日期：2026-12-28")
+        check(Agreement.text().contains("依宇远程 用户协议") && Agreement.text().contains("版本：1.0 ｜ 生效日期：2026-12-28")
             && !Agreement.text().contains("**") && !Agreement.text().contains("##"), "协议使用纯文本版（无 Markdown 符号），版本 1.0 / 2026-12-28");
         check(!(find(frame, "agreementText") instanceof javax.swing.JTextArea) && agrText != null, "协议正文为可滚动只读文本区");
         AbstractButton agrCheck = (AbstractButton) find(frame, "agreementCheck");
         AbstractButton agrBtn = (AbstractButton) find(frame, "agreementAgree");
         AbstractButton agrDecline = (AbstractButton) find(frame, "agreementDecline");
-        check(agrCheck != null && agrCheck.isShowing() && !agrCheck.isSelected(), "复选框「我已阅读并同意《妍宇远程用户协议》」默认未勾选");
+        check(agrCheck != null && agrCheck.isShowing() && !agrCheck.isSelected(), "复选框「我已阅读并同意《依宇远程用户协议》」默认未勾选");
         check(agrBtn != null && agrBtn.isShowing() && !agrBtn.isEnabled(), "未勾选时「同意并继续」按钮禁用");
         check(agrDecline != null && agrDecline.isShowing() && "不同意并退出".equals(agrDecline.getText()), "协议页含「不同意并退出」按钮");
         check(Agreement.needsAcceptance(null) && Agreement.needsAcceptance("") && Agreement.needsAcceptance("0.9")
             && !Agreement.needsAcceptance("1.0") && !Agreement.needsAcceptance("1.1") && !Agreement.needsAcceptance("2.0"),
             "协议版本门槛：缺失/0.9 需重新同意，1.0+ 直接进入");
-        // every line containing 妍宇 must be fully renderable in the calligraphy subset
+        // every line containing 依宇 must be fully renderable in the calligraphy subset
         StringBuilder missingAgr = new StringBuilder();
         for (String line : Agreement.text().split("\n")) {
-            if (!line.contains("妍宇")) continue;
+            if (!line.contains("依宇")) continue;
             for (int i = 0; i < line.length(); i++) {
                 char ch = line.charAt(i);
                 if (!Character.isWhitespace(ch) && !Brand.scriptFont(20f).canDisplay(ch)) missingAgr.append(ch);
             }
         }
-        check(missingAgr.length() == 0, "协议中所有含「妍宇」的整行字形在书法字体子集内（缺: " + missingAgr + "）");
+        check(missingAgr.length() == 0, "协议中所有含「依宇」的整行字形在书法字体子集内（缺: " + missingAgr + "）");
         shot(frame, "00_agreement.png");
         edt(agrBtn::doClick);
         Thread.sleep(250);
@@ -130,9 +130,9 @@ final class UiSmoke {
         check("login".equals(app.currentView()) && app.login.isShowing() && !agrBtn.isShowing(), "同意后进入正常登录界面");
 
         // ---------- brand resources ----------
-        check(Brand.scriptFont(24f).canDisplay('妍') && Brand.scriptFont(24f).canDisplay('宇'), "书法字标字体可渲染「妍宇」");
+        check(Brand.scriptFont(24f).canDisplay('妍') && Brand.scriptFont(24f).canDisplay('宇'), "书法字标字体可渲染「依宇」");
         check(((BufferedImage) Brand.logo()).getWidth() == 512, "品牌 logo 512 已打包");
-        check("妍宇远程".equals(frame.getTitle()), "窗口标题为「妍宇远程」（got " + frame.getTitle() + "）");
+        check("依宇远程".equals(frame.getTitle()), "窗口标题为「依宇远程」（got " + frame.getTitle() + "）");
         java.util.Set<Integer> iconDims = new java.util.HashSet<>();
         for (java.awt.Image im : frame.getIconImages()) iconDims.add(im.getWidth(null));
         boolean allIcons = true;
@@ -285,14 +285,14 @@ final class UiSmoke {
             && psScript.contains(".bak-") && psScript.contains("Copy-Item") && psScript.contains("Start-Process") && psScript.contains("update done")
             && psScript.contains("Join-Path $work ('extract-'") && !psScript.contains("LOCALAPPDATA"),
             "更新脚本生成：等待 PID→解压（数据目录 update 下）→备份旧目录→复制重试→启动新 exe→日志");
-        String brandSentences = "妍宇远程登录你的妍宇远程账号，继续连接设备。加入妍宇远程妍宇远程 使用帮助"
-            + "登录 Windows 后自动启动妍宇远程";
+        String brandSentences = "依宇远程登录你的依宇远程账号，继续连接设备。加入依宇远程依宇远程 使用帮助"
+            + "登录 Windows 后自动启动依宇远程";
         StringBuilder missingGlyphs = new StringBuilder();
         for (int i = 0; i < brandSentences.length(); i++) {
             char ch = brandSentences.charAt(i);
             if (!Character.isWhitespace(ch) && !Brand.scriptFont(20f).canDisplay(ch)) missingGlyphs.append(ch);
         }
-        check(missingGlyphs.length() == 0, "含「妍宇」整句所需书法字形齐全（缺: " + missingGlyphs + "）");
+        check(missingGlyphs.length() == 0, "含「依宇」整句所需书法字形齐全（缺: " + missingGlyphs + "）");
 
         // ---------- 01 login page ----------
         check(app.cfg.qualitySchema == 3 && app.cfg.defaultQuality == 1, "默认画质档位迁移为 1080P 30 帧（7 档 schema=3）");
@@ -2316,7 +2316,7 @@ final class UiSmoke {
             check("x.txt".equals(FileShareCodec.safeName("..\\..\\x.txt", "f")), "safeName 去掉路径部分");
 
             if (oldDownloads == null) {
-                check("妍宇远程".equals(FileShareController.downloadsDir().getName()), "默认下载目录名为 妍宇远程（<user.home>\\Downloads\\妍宇远程）");
+                check("依宇远程".equals(FileShareController.downloadsDir().getName()), "默认下载目录名为 依宇远程（<user.home>\\Downloads\\依宇远程）");
             }
             File dlDir = new File(base, "dl");
             System.setProperty("xk.fileshare.downloads", dlDir.getAbsolutePath());

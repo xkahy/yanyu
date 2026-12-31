@@ -271,7 +271,7 @@ class Updater {
   }
 
   /// 结束正在播放的内置播放器（关闭预览页 / 断线 / 关闭会话时调用）。失败不抛异常。
-  /// 1.5.8：远程会话前台服务保活（切到微信/桌面等其它 App 不断开；通知「妍宇远程 · 正在远程控制 <设备>」）。
+  /// 1.5.8：远程会话前台服务保活（切到微信/桌面等其它 App 不断开；通知「依宇远程 · 正在远程控制 <设备>」）。
   static Future<void> startKeepAlive(String device) async {
     _ensureMethodHandler();
     try {

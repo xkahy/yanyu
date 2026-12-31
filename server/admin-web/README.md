@@ -1,6 +1,6 @@
-# 妍宇远程 · 白名单后台（admin-web）
+# 依宇远程 · 白名单后台（admin-web）
 
-纯静态页面：**无构建工具、无 npm 依赖、无外网 CDN**。浅色妍宇风格（视觉 token 对齐 `Android UI 风格稿`），原生 JS + `fetch`。
+纯静态页面：**无构建工具、无 npm 依赖、无外网 CDN**。浅色依宇风格（视觉 token 对齐 `Android UI 风格稿`），原生 JS + `fetch`。
 
 - 负责人：admin-dev
 - 本机目录：`server\admin-web\`
@@ -19,7 +19,7 @@ admin-web/
 ├─ index.html                 # 登录页 + 主界面（单页，两个视图）
 ├─ assets/
 │  ├─ app.js                  # 全部交互逻辑（无依赖）
-│  ├─ style.css               # 浅色妍宇风格样式（响应式）
+│  ├─ style.css               # 浅色依宇风格样式（响应式）
 │  ├─ logo.svg                # 官方 logo（复制自 ui_mockup_mobile/brand/logo.svg）
 │  ├─ favicon.svg             # 官方 favicon（复制自 ui_mockup_mobile/brand/favicon.svg）
 │  └─ MaShanZheng-Subset.ttf  # 书法字标字体（复制自 docs/MaShanZheng-Subset.ttf）
@@ -92,7 +92,7 @@ admin-web/
   - 带了旧 token（属于别的账号）打开 `/<username>/admin/`：启动即拦截，同样提示 + 跳转，绝不把旧账号数据渲染到当前 URL 下。
   - 其它标签页改动 `localStorage.yy_token`（`storage` 事件）时，当前页立即 `reload()`，重新走 `/auth/me` 与路径校验，避免沿用旧身份/旧数据。
   - 在跳转后的自己的后台退出登录，再回到原地址即可用该地址对应的账号登录。
-- **顶栏**：logo + 书法字标「妍宇远程」+ 当前用户名（首字母头像）+ 退出登录（调 `POST {API}/auth/logout`，无论接口结果都清理本地 token 与内存数据后回登录页）。
+- **顶栏**：logo + 书法字标「依宇远程」+ 当前用户名（首字母头像）+ 退出登录（调 `POST {API}/auth/logout`，无论接口结果都清理本地 token 与内存数据后回登录页）。
 - **hero 区**：问候语 + 副标题「管理你的访问地址、隧道端口、IP 白名单与端口映射…」；`role === 'admin'` 时右侧显示「项目总后台」按钮（`#adminEntry`，指向 `BASE_PATH + '/admin/'`）。
 - **「我的隧道端口」卡片**（位于 hero 下方，最靠前）
   - 显示端口段胶囊：`设备 rdpPort 15000–15999`、`映射 tunnelPort 20000–29999`（来自 `account/tunnel.ranges`，缺失时回退默认值）。

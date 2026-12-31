@@ -104,7 +104,7 @@ final class UiApp {
         this.main = main;
         this.cfg = cfg;
         try {
-            frame = new JFrame("妍宇远程");
+            frame = new JFrame("依宇远程");
             frame.setUndecorated(true);
             frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
             frame.setSize(WIN_W, WIN_H);
@@ -242,7 +242,7 @@ final class UiApp {
     }
 
     private void showHelp() {
-        String help = "妍宇远程 使用帮助\n\n"
+        String help = "依宇远程 使用帮助\n\n"
             + "1. 本机（被控端）：把本机 ID 与配对码告诉对方，并保持「允许被控」开启。\n"
             + "2. 连接到设备：输入对方 ID 与配对码后点击连接。同一局域网内自动直连，否则优先直连，连不上时自动走中继。\n"
             + "3. 锁屏后继续连接（RDP）：在连接页高级选项里开启并填写被控电脑的 Windows 账号密码；连接时若对方电脑锁屏，会自动切换到锁屏后的桌面，无需手动操作。\n"
@@ -303,7 +303,7 @@ final class UiApp {
         if (!traySupported()) return false;
         try {
             PopupMenu menu = new PopupMenu();
-            MenuItem show = new MenuItem("显示妍宇远程");
+            MenuItem show = new MenuItem("显示依宇远程");
             show.addActionListener(e -> SwingUtilities.invokeLater(this::showWindow));
             MenuItem exit = new MenuItem("退出");
             exit.addActionListener(e -> SwingUtilities.invokeLater(this::closeApp));
@@ -311,7 +311,7 @@ final class UiApp {
             menu.addSeparator();
             menu.add(exit);
             Image image = Brand.image(32);
-            TrayIcon ti = new TrayIcon(image, "妍宇远程", menu);
+            TrayIcon ti = new TrayIcon(image, "依宇远程", menu);
             ti.setImageAutoSize(true);
             ti.addActionListener(e -> SwingUtilities.invokeLater(this::showWindow));
             SystemTray.getSystemTray().add(ti);

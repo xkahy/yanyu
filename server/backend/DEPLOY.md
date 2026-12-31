@@ -87,7 +87,7 @@ sudo chown -R root:root /opt/yanyu/superadmin-web
 
 ```ini
 [Unit]
-Description=YanYu Remote backend (yanyud)
+Description=Yiyu Remote backend (yanyud)
 Documentation=file:///opt/yanyu/DEPLOY.md
 After=network-online.target
 Wants=network-online.target

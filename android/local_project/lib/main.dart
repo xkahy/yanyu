@@ -1,4 +1,4 @@
-// 妍宇远程 · Android 控制端
+// 依宇远程 · Android 控制端
 // 视觉稿：ui_mockup_mobile（6 屏浅色紫蓝设计）
 // 功能：登录/注册（Go API）、WebRTC 远程画面、局域网/P2P/TURN、画质切换、
 //       缩放查看、锁屏降级进入（自动 RDP）、音频播放、文本与快捷按键、自动保存配置。
@@ -140,7 +140,7 @@ class _YYRemoteAppState extends State<YYRemoteApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '妍宇远程',
+      title: '依宇远程',
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: _messengerKey,
       theme: buildYYTheme(),
@@ -241,7 +241,7 @@ class _AgreementGatePageState extends State<AgreementGatePage> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '妍宇远程用户协议 · 版本 $kAgreementVersion · 生效日期 $kAgreementDate',
+                  '依宇远程用户协议 · 版本 $kAgreementVersion · 生效日期 $kAgreementDate',
                   style: _brushStyle(size: 13.5, color: YYColors.muted, height: 1.4),
                 ),
                 const SizedBox(height: 10),
@@ -261,7 +261,7 @@ class _AgreementGatePageState extends State<AgreementGatePage> {
                       ),
                       const SizedBox(width: 7),
                       Expanded(
-                        // 含品牌名「妍宇远程」的整句使用同一书法体。
+                        // 含品牌名「依宇远程」的整句使用同一书法体。
                         child: Text(
                           '我已阅读并同意$kAgreementName',
                           style: _brushStyle(size: 14, color: const Color(0xFF3B4355), height: 1.35),
@@ -368,7 +368,7 @@ class AgreementViewPage extends StatelessWidget {
                         children: [
                           Text(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: YYColors.ink, height: 1.3)),
                           Text(
-                            '妍宇远程用户协议 · 版本 $kAgreementVersion · 生效日期 $kAgreementDate',
+                            '依宇远程用户协议 · 版本 $kAgreementVersion · 生效日期 $kAgreementDate',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: _brushStyle(size: 12, color: YYColors.muted, height: 1.4),
@@ -421,7 +421,7 @@ Widget _yyLabel(String text, {String? hint, double fontSize = 11.5, Color? color
   );
 }
 
-/// 品牌相关句子（含「妍宇」）整句使用书法体，见 lead 要求。
+/// 品牌相关句子（含「依宇」）整句使用书法体，见 lead 要求。
 TextStyle _brushStyle({double size = 21, Color color = YYColors.ink, double height = 1.15}) {
   return TextStyle(fontFamily: 'YYBrush', fontSize: size, fontWeight: FontWeight.w400, color: color, height: height);
 }
@@ -687,7 +687,7 @@ class _LoginPageState extends State<LoginPage> {
         children: [
           const YYeyebrow('欢迎回来'),
           const SizedBox(height: 6),
-          Text('登录妍宇远程', style: _brushStyle(size: 25, height: 1.2)),
+          Text('登录依宇远程', style: _brushStyle(size: 25, height: 1.2)),
           const SizedBox(height: 4),
           const Text(
             '连接你的 Windows 电脑，随时随地远程控制。',
@@ -969,9 +969,9 @@ class _RegisterPageState extends State<RegisterPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('加入妍宇远程', style: _brushStyle(size: 14, color: YYColors.primary, height: 1.3)),
+          Text('加入依宇远程', style: _brushStyle(size: 14, color: YYColors.primary, height: 1.3)),
           const SizedBox(height: 6),
-          Text('注册妍宇远程', style: _brushStyle(size: 25, height: 1.2)),
+          Text('注册依宇远程', style: _brushStyle(size: 25, height: 1.2)),
           const SizedBox(height: 4),
           const Text(
             '一个账号，连接并管理你的所有 Windows 电脑。',
@@ -4881,7 +4881,7 @@ class _RemoteHomePageState extends State<RemoteHomePage> implements SessionPageH
         const SizedBox(height: 20),
         const Center(
           child: Text(
-            '轻松连接每一台设备 · © 2026 妍宇远程',
+            '轻松连接每一台设备 · © 2026 依宇远程',
             style: TextStyle(fontSize: 11, color: Color(0xFF8A94A6), height: 1.5),
           ),
         ),
@@ -6713,7 +6713,7 @@ class _ProfilePageState extends State<ProfilePage> {
         ],
         const SizedBox(height: 20),
         const Center(
-          child: Text('© 2026 妍宇远程 · 轻松连接每一台设备', style: TextStyle(fontSize: 11, color: Color(0xFF8A94A6), height: 1.5)),
+          child: Text('© 2026 依宇远程 · 轻松连接每一台设备', style: TextStyle(fontSize: 11, color: Color(0xFF8A94A6), height: 1.5)),
         ),
         const SizedBox(height: 6),
       ],
@@ -7492,7 +7492,7 @@ class _SettingsPageState extends State<SettingsPage> {
           children: [
             const YYLogo(size: 34),
             const SizedBox(width: 10),
-            Expanded(child: Text('关于妍宇远程', style: _brushStyle(size: 22, height: 1.2))),
+            Expanded(child: Text('关于依宇远程', style: _brushStyle(size: 22, height: 1.2))),
           ],
         ),
         content: const Column(
@@ -7615,7 +7615,7 @@ class _SettingsPageState extends State<SettingsPage> {
         context: context,
         builder: (ctx) => AlertDialog(
           title: const Text('需要允许安装未知应用'),
-          content: const Text('请在系统设置中允许「妍宇远程」安装未知应用，返回后再点“立即更新”即可继续（已下载的安装包会复用，不会重复下载）。'),
+          content: const Text('请在系统设置中允许「依宇远程」安装未知应用，返回后再点“立即更新”即可继续（已下载的安装包会复用，不会重复下载）。'),
           actions: [
             TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('取消', style: TextStyle(color: YYColors.muted))),
             TextButton(onPressed: () => Navigator.of(ctx).pop(true), child: const Text('去设置')),
@@ -7792,7 +7792,7 @@ class _SettingsPageState extends State<SettingsPage> {
               Container(height: 1, color: const Color(0xFFF0F2F8)),
               _row(
                 icon: Icons.info_outline_rounded,
-                title: '关于妍宇远程',
+                title: '关于依宇远程',
                 sub: '版本 $kAppVersion · 轻松连接每一台设备',
                 onTap: _about,
               ),
@@ -7802,7 +7802,7 @@ class _SettingsPageState extends State<SettingsPage> {
         const SizedBox(height: 22),
         Center(
           child: Text(
-            '轻松连接每一台设备 · © 2026 妍宇远程',
+            '轻松连接每一台设备 · © 2026 依宇远程',
             style: _brushStyle(size: 12, color: const Color(0xFFA1A9BB), height: 1.5),
           ),
         ),

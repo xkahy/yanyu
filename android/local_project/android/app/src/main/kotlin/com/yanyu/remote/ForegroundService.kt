@@ -14,7 +14,7 @@ import android.util.Log
 
 /**
  * 1.5.8：远程会话前台服务保活 —— 切到微信/桌面/其它 App 时保持进程与 WebRTC 连接，
- * 通知栏显示「妍宇远程 · 正在远程控制 <设备>」，点通知回到会话（MainActivity singleTop）。
+ * 通知栏显示「依宇远程 · 正在远程控制 <设备>」，点通知回到会话（MainActivity singleTop）。
  * 会话断开/失败/退出时由 MainActivity.stopKeepAlive() → stopService/stopForeground 停掉。
  */
 class ForegroundService : Service() {
@@ -104,7 +104,7 @@ class ForegroundService : Service() {
             @Suppress("DEPRECATION")
             Notification.Builder(this)
         }
-        return b.setContentTitle("妍宇远程 · 正在远程控制 $device")
+        return b.setContentTitle("依宇远程 · 正在远程控制 $device")
             .setContentText("点按返回远程控制会话")
             .setSmallIcon(android.R.drawable.stat_sys_upload_done)
             .setContentIntent(pi)

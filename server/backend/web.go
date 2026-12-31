@@ -255,7 +255,7 @@ var pageTmpl = template.Must(template.New("page").Parse(`<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{.Status}} · {{.Title}} · 妍宇远程</title>
+<title>{{.Status}} · {{.Title}} · 依宇远程</title>
 <style>
 :root { color-scheme: light; }
 * { box-sizing: border-box; }
@@ -276,11 +276,11 @@ p { margin: 0; font-size: 15px; line-height: 1.75; color: #55527a; word-break: b
 </head>
 <body>
 <main class="card">
-<div class="brand">妍宇远程 · YANYU REMOTE</div>
+<div class="brand">依宇远程 · YIYU REMOTE</div>
 <span class="tone {{.Tone}}">HTTP {{.Status}}</span>
 <h1>{{.Title}}</h1>
 <p>{{.Message}}</p>
-<div class="foot">妍宇远程 · 安全远程访问</div>
+<div class="foot">依宇远程 · 安全远程访问</div>
 </main>
 </body>
 </html>

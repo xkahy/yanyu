@@ -1,5 +1,5 @@
 /* ============================================================
- * 妍宇远程 · 白名单后台（admin-web）
+ * 依宇远程 · 白名单后台（admin-web）
  * 纯原生 JS + fetch，无第三方依赖、无外网请求。
  * - 资源引用全部为相对路径（assets/...），可挂在任意路径下
  * - 定稿部署：remote.example.com 根路径 → /<username>/admin/，API = /api/v1/...
@@ -643,7 +643,7 @@
     var devices = (t.data && t.data.devices) || [];
     if (countEl) countEl.textContent = String(devices.length);
     if (devices.length === 0) {
-      el.innerHTML = emptyState('device', '还没有绑定设备', '在妍宇远程客户端绑定设备后，这里会显示系统分配的 rdpPort 与 ssh -R 命令。');
+      el.innerHTML = emptyState('device', '还没有绑定设备', '在依宇远程客户端绑定设备后，这里会显示系统分配的 rdpPort 与 ssh -R 命令。');
       return;
     }
     el.innerHTML = devices.map(function (d) {

@@ -70,9 +70,9 @@ final class AgreementView extends JPanel {
 
         JPanel footer = new JPanel(new BorderLayout(12, 0));
         footer.setOpaque(false);
-        agreeCheck = new Ui.CheckBox("我已阅读并同意《妍宇远程用户协议》", false, 13f, Theme.INK2);
+        agreeCheck = new Ui.CheckBox("我已阅读并同意《依宇远程用户协议》", false, 13f, Theme.INK2);
         agreeCheck.setName("agreementCheck");
-        // The sentence contains 妍宇 -> whole checkbox label uses the brand calligraphy font.
+        // The sentence contains 依宇 -> whole checkbox label uses the brand calligraphy font.
         agreeCheck.setFont(Brand.scriptFont(19f));
         footer.add(agreeCheck, BorderLayout.CENTER);
 

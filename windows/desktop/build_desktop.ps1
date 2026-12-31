@@ -1,4 +1,4 @@
-# Build the YanYu Remote Windows desktop client locally (JDK 17) and copy the jar into dist.
+# Build the Yiyu Remote Windows desktop client locally (JDK 17) and copy the jar into dist.
 # Usage (from anywhere):
 #   powershell -ExecutionPolicy Bypass -File desktop\build_desktop.ps1
 #   powershell -ExecutionPolicy Bypass -File desktop\build_desktop.ps1 -SkipSmoke

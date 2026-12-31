@@ -1,4 +1,4 @@
-# Builds the branded YanYu Remote Windows app-image with JDK 17 jpackage and zips the distribution.
+# Builds the branded Yiyu Remote Windows app-image with JDK 17 jpackage and zips the distribution.
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File desktop\build_appimage.ps1
 #   ... -SkipBuild       (reuse the existing dist jar)

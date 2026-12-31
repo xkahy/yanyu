@@ -1,8 +1,8 @@
-# 妍宇远程 Android 控制端 · 开发文档
+# 依宇远程 Android 控制端 · 开发文档
 
 > **基于 WebRTC 深度定制**：视频入口（自研采集 + 硬件 H.264/MF MFT 编码，经 RTCEncodedVideoFrameInjector 注入）、控制面（自建信令与配对、DataChannel 应用协议）、网络面（自建 STUN/TURN、反向隧道与反代）、画质控制（档位/自适应/保活/PLI→IDR）、系统能力（Windows 服务与安全桌面、SendInput 注入、RDP 保活）均为深度定制，WebRTC 作为标准传输底座。
 
-本仓库是「妍宇远程」的 Android 控制端（Flutter），用于连接并远程控制 Windows 主机。视频与数据通过 WebRTC 传输，信令与账号服务由自建后端提供（后端与主机端不在本仓库内）。本文档只介绍**功能**与**接口（API / 协议）**，不涉及内部实现细节。
+本仓库是「依宇远程」的 Android 控制端（Flutter），用于连接并远程控制 Windows 主机。视频与数据通过 WebRTC 传输，信令与账号服务由自建后端提供（后端与主机端不在本仓库内）。本文档只介绍**功能**与**接口（API / 协议）**，不涉及内部实现细节。
 
 ---
 

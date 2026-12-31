@@ -1,4 +1,4 @@
-// 妍宇远程 · 账号 / 服务器 / 本地配置状态
+// 依宇远程 · 账号 / 服务器 / 本地配置状态
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';

@@ -1,4 +1,4 @@
-# 妍宇远程（YanYu Remote）Windows 端 · 开发文档
+# 依宇远程（Yiyu Remote）Windows 端 · 开发文档
 
 > **基于 WebRTC 深度定制**：视频入口（自研采集 + 硬件 H.264/MF MFT 编码，经 RTCEncodedVideoFrameInjector 注入）、控制面（自建信令与配对、DataChannel 应用协议）、网络面（自建 STUN/TURN、反向隧道与反代）、画质控制（档位/自适应/保活/PLI→IDR）、系统能力（Windows 服务与安全桌面、SendInput 注入、RDP 保活）均为深度定制，WebRTC 作为标准传输底座。
 
@@ -103,7 +103,7 @@
 - **通道**：所有 `fs_*` 文本消息与 `FSDL`/`FSUL` 二进制块都走 WebRTC 数据通道 `xk`（同一连接），不经过后端，也不走公网 HTTP。
 - **消息**：见 §2.1 表中 `fs_info / fs_list / fs_dl / fs_dl_begin / fs_dl_cancel / fs_dl_end / fs_ul_begin / fs_ul_ready / fs_ul_end / fs_ul_cancel / fs_ul_done / fs_err`。
 - **下载（控制端发起）**：
-  - 普通下载：保存到 `-Dxk.fileshare.downloads` 指定目录，默认 `%USERPROFILE%\Downloads\妍宇远程`，先写 `.part` 临时文件、完成后改名；取消/失败/会话结束清理 `.part`。
+  - 普通下载：保存到 `-Dxk.fileshare.downloads` 指定目录，默认 `%USERPROFILE%\Downloads\依宇远程`，先写 `.part` 临时文件、完成后改名；取消/失败/会话结束清理 `.part`。
   - 内存预览：文本/小文件读入内存（有最大字节数，超出可截断并取消下载）。
   - 临时缓存预览：媒体文件写入 `-Dxk.fileshare.previewdir` 临时缓存后交给系统播放器，关闭后由 `deletePreviewCache` 清理。
   - **在线播放（本机 HTTP 回环）**：控制端在本机起一个临时 HTTP 服务 `http://127.0.0.1:<随机端口>/v/<token>/<文件名>`，系统播放器按 `Range` 请求播放；控制端把所需数据通过 `fs_dl`（带 `offset`）从被控端取回并写回 HTTP 响应，不落盘。该 HTTP 仅在控制端本机回环可达，只用于播放器消费。
