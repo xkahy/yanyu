@@ -2,6 +2,40 @@
 
 一套远程桌面软件：Windows 被控端/控制端 + Android 控制端，基于标准 WebRTC 传输视频、音频和数据通道；包含配套服务端（Go 后端、Node 信令、管理后台、官网、TURN、访问网关）。
 
+## 界面预览
+
+**Windows 端**
+
+| 远程会话 | 设备管理 |
+|---|---|
+| ![Windows 远程会话](docs/images/desktop-session.png) | ![Windows 设备管理](docs/images/desktop-devices.png) |
+
+| 文件传输 | 设置 |
+|---|---|
+| ![Windows 文件传输](docs/images/desktop-files.png) | ![Windows 设置](docs/images/desktop-settings.png) |
+
+| 安装程序 | 更新提示 |
+|---|---|
+| ![Windows 安装程序](docs/images/desktop-installer.png) | ![Windows 更新提示](docs/images/desktop-update-ready.png) |
+
+**Android 端**
+
+| 远程会话 | 设备列表 |
+|---|---|
+| ![Android 远程会话](docs/images/mobile-session.png) | ![Android 设备列表](docs/images/mobile-devices.png) |
+
+| 文件浏览 | 播放器 |
+|---|---|
+| ![Android 文件浏览](docs/images/mobile-files.png) | ![Android 播放器](docs/images/mobile-player.png) |
+
+| 播放器画质入口 | 画质与插帧设置 |
+|---|---|
+| ![播放器画质入口](docs/images/player-quality-01.png) | ![画质与插帧设置](docs/images/player-quality-02.png) |
+
+**官网**
+
+![官网](docs/images/website-home.png)
+
 ## 目录
 
 ```
@@ -55,7 +89,7 @@ flutter build apk --release
 本项目**基于 WebRTC 深度定制**，不是直接套用 WebRTC 默认的采集/编码/信令链路：
 
 - **视频入口定制**：不使用 WebRTC 自带采集与编码。Windows 端自研采集（WGC → D3D11 VideoProcessor → NV12）与 Media Foundation H.264 硬件编码，编码后的帧经 RTCEncodedVideoFrameInjector 注入 WebRTC 发送管线；Android 端使用 MediaCodec 硬解并自绘显示。
-- **控制面定制**：自建信令服务（WebSocket：注册/配对/offer-answer/ICE/心跳）与账号、设备、配对码体系，替代标准 WebRTC 信令；DataChannel 上运行自定义应用协议（quality/quality_state 画质协商、input 键鼠、win_*/region* 窗口与区域、s_* 文件传输、stats 等）。
+- **控制面定制**：自建信令服务（WebSocket：注册/配对/offer-answer/ICE/心跳）与账号、设备、配对码体系，替代标准 WebRTC 信令；DataChannel 上运行自定义应用协议（quality/quality_state 画质协商、input 键鼠、win_*/region* 窗口与区域、`fs_*` 文件传输、stats 等）。
 - **网络面定制**：自建 coturn（STUN/TURN）、局域网直连优先与自动 TURN 中继；反向 SSH 隧道端口池 + 后端 ReverseProxy（HTTP/WebSocket）+ IP 白名单网关。
 - **画质控制定制**：分辨率/帧率/码率档位（含 1080P120、720P120）、自适应码率、静态画面保活、关键帧请求（PLI→强制 IDR）。
 - **系统能力定制**：Windows LocalSystem 服务 + 安全桌面（锁屏/UAC）SYSTEM helper、键鼠 SendInput 注入、RDP 保活（guacd/xfreerdp）。
