@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#EEF2FF">
+  <meta name="description" content="妍宇远程 · 白名单后台：管理专属访问地址、IP 白名单与端口映射。">
+  <title>妍宇远程 · 白名单后台</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-view="boot">
+  <noscript>
+    <div class="noscript">妍宇远程白名单后台需要启用 JavaScript 才能使用，请在浏览器中启用后刷新页面。</div>
+  </noscript>
+
+  <!-- 启动 / 校验登录态 -->
+  <div id="bootView" class="boot" role="status" aria-live="polite">
+    <img class="brand-logo boot-logo" src="assets/logo.svg" width="58" height="58" alt="">
+    <div class="wordmark wordmark--hero" aria-label="妍宇远程">
+      <span class="brush" aria-hidden="true">妍宇</span><span class="sans" aria-hidden="true">远程</span>
+    </div>
+    <span class="spinner" aria-hidden="true"></span>
+    <p class="boot-text">正在验证登录状态…</p>
+  </div>
+
+  <!-- 登录 -->
+  <main id="loginView" class="auth" hidden>
+    <div class="auth-shell">
+      <div class="auth-brand">
+        <span class="brand-mark">
+          <img class="brand-logo" src="assets/logo.svg" width="66" height="66" alt="妍宇远程 logo">
+          <span class="spark" aria-hidden="true"></span>
+        </span>
+        <div class="wordmark wordmark--hero" aria-label="妍宇远程">
+          <span class="brush" aria-hidden="true">妍宇</span><span class="sans" aria-hidden="true">远程</span>
+        </div>
+        <p class="auth-tagline">专属远程访问 · 白名单后台</p>
+      </div>
+
+      <section class="card auth-card" aria-labelledby="loginTitle">
+        <div class="eyebrow"><span class="coral-dot" aria-hidden="true"></span>ADMIN CONSOLE</div>
+        <h1 class="auth-title" id="loginTitle">登录白名单后台</h1>
+        <p class="auth-desc">使用你的妍宇远程账号登录，管理专属访问地址、IP 白名单与端口映射。</p>
+        <p class="login-path-hint" id="loginPathHint" hidden></p>
+
+        <form id="loginForm" novalidate autocomplete="on">
+          <div class="field">
+            <label class="field-label" for="loginUsername">用户名</label>
+            <div class="input-wrap">
+              <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 19.2c.9-3.4 3.7-5.2 7.2-5.2s6.3 1.8 7.2 5.2"/>
+              </svg>
+              <input id="loginUsername" name="username" type="text" placeholder="请输入用户名" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="64">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="loginPassword">密码</label>
+            <div class="input-wrap has-action">
+              <svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="10.4" width="14" height="9.6" rx="2.6"/><path d="M8.2 10.4V7.8a3.8 3.8 0 0 1 7.6 0v2.6"/><path d="M12 14.4v2.1"/>
+              </svg>
+              <input id="loginPassword" name="password" type="password" placeholder="请输入密码" autocomplete="current-password" maxlength="64">
+              <button type="button" class="input-action" id="pwToggle" aria-label="显示密码" aria-pressed="false">
+                <svg id="eyeShow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.8 12S6.2 5.8 12 5.8 21.2 12 21.2 12 17.8 18.2 12 18.2 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="2.9"/>
+                </svg>
+                <svg id="eyeHide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                  <path d="M4 4.5 20 19.5"/><path d="M9.6 6.3A9.9 9.9 0 0 1 12 5.8c5.8 0 9.2 6.2 9.2 6.2a17.5 17.5 0 0 1-3.3 4"/><path d="M6.4 8.1A17.2 17.2 0 0 0 2.8 12s3.4 6.2 9.2 6.2c1 0 1.9-.2 2.8-.5"/><path d="M10 10.2a2.9 2.9 0 0 0 4.1 4.1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <p class="form-error" id="loginError" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block" id="loginSubmit">登录</button>
+        </form>
+      </section>
+
+      <p class="auth-footnote">还没有账号？请先在妍宇远程客户端注册，再使用同一账号登录这里。</p>
+    </div>
+  </main>
+
+  <!-- 账号与访问地址不一致（防串号）：不渲染任何后台数据，提示后跳转到当前账号自己的后台 -->
+  <main id="mismatchView" class="auth" hidden>
+    <div class="auth-shell">
+      <div class="auth-brand">
+        <span class="brand-mark">
+          <img class="brand-logo" src="assets/logo.svg" width="58" height="58" alt="妍宇远程 logo">
+          <span class="spark" aria-hidden="true"></span>
+        </span>
+        <div class="wordmark wordmark--hero" aria-label="妍宇远程">
+          <span class="brush" aria-hidden="true">妍宇</span><span class="sans" aria-hidden="true">远程</span>
+        </div>
+        <p class="auth-tagline">专属远程访问 · 白名单后台</p>
+      </div>
+
+      <section class="card auth-card mismatch-card" role="alert" aria-labelledby="mismatchTitle">
+        <div class="eyebrow"><span class="coral-dot" aria-hidden="true"></span>ACCOUNT MISMATCH</div>
+        <h1 class="auth-title" id="mismatchTitle">账号与访问地址不一致</h1>
+        <p class="mismatch-text">当前登录账号 <b id="mismatchMe"></b>，无权访问 <b id="mismatchPath"></b> 的后台。</p>
+        <p class="mismatch-sub">为避免串号，本页不会显示任何后台数据。将自动跳转到当前账号自己的后台：</p>
+        <p class="mismatch-target"><code id="mismatchTargetUrl"></code></p>
+        <p class="mismatch-countdown" role="status"><span id="mismatchCountdown">2</span> 秒后自动跳转…</p>
+        <button type="button" class="btn btn-primary btn-block" id="mismatchGo">立即前往我的后台</button>
+        <p class="mismatch-foot">如果想改用该地址对应的账号登录：请先在我自己的后台退出登录，再重新打开原地址登录。</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- 主界面 -->
+  <div id="appView" class="app" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img class="brand-logo" src="assets/logo.svg" width="34" height="34" alt="">
+          <div class="wordmark" aria-label="妍宇远程">
+            <span class="brush" aria-hidden="true">妍宇</span><span class="sans" aria-hidden="true">远程</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="user-chip" title="当前登录账号">
+            <span class="avatar" id="avatarLetter" aria-hidden="true">·</span>
+            <span class="user-name" id="currentUsername"></span>
+          </span>
+          <button type="button" class="btn btn-ghost btn-sm btn-logout" id="logoutBtn">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 4.5H6.6A1.6 1.6 0 0 0 5 6.1v11.8a1.6 1.6 0 0 0 1.6 1.6H10"/><path d="M15.2 8.4 18.8 12l-3.6 3.6"/><path d="M18.8 12H9.6"/>
+            </svg>
+            <span class="label">退出登录</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-main">
+          <div class="eyebrow"><span class="coral-dot" aria-hidden="true"></span>白名单控制台</div>
+          <h1 class="hero-title" id="heroTitle">你好，<span id="heroUsername"></span></h1>
+          <p class="hero-sub">管理你的访问地址、隧道端口、IP 白名单与端口映射，所有更改即时生效。</p>
+        </div>
+        <a class="btn btn-soft admin-entry" id="adminEntry" href="/admin/" hidden>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 20 7.5v9L12 20.5 4 16.5v-9L12 3.5Z"/><path d="M12 12v8.5"/><path d="M4 7.5l8 4.5 8-4.5"/></svg>
+          <span class="label">项目总后台</span>
+        </a>
+      </section>
+
+      <!-- 我的隧道端口（系统分配的 rdpPort / tunnelPort + ssh -R 用法） -->
+      <section class="card" aria-labelledby="tunnelTitle">
+        <div class="card-head">
+          <div class="card-head-main">
+            <span class="icon-tile icon-tile--coral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 8h13"/><path d="m13.5 4.5 3.5 3.5-3.5 3.5"/><path d="M20 16H7"/><path d="m10.5 12.5-3.5 3.5 3.5 3.5"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="card-title" id="tunnelTitle">我的隧道端口</h2>
+              <p class="card-sub">每台设备的 rdpPort 与每条映射的 tunnelPort 由系统自动分配；在本机用 <code class="inline-code">ssh -R</code> 建立反向隧道后，远程桌面与访问地址才能生效。</p>
+            </div>
+          </div>
+        </div>
+        <div id="tunnelBody"></div>
+      </section>
+
+      <!-- 我的设备（rdpPort + ssh -R 命令） -->
+      <section class="card" aria-labelledby="devTitle">
+        <div class="card-head">
+          <div class="card-head-main">
+            <span class="icon-tile icon-tile--green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3.2" y="4.2" width="17.6" height="11.6" rx="2.4"/><path d="M8.5 19.6h7"/><path d="M12 15.8v3.8"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="card-title" id="devTitle">我的设备 <span class="count-pill" id="deviceCount" title="设备数量">0</span></h2>
+              <p class="card-sub">每台设备有一个系统分配的 rdpPort（15000–15999）；把本机 3389 转发到该端口，远程桌面与保活才能连上。</p>
+            </div>
+          </div>
+        </div>
+        <ul class="list" id="deviceList" aria-label="设备列表"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="addrTitle">
+        <div class="card-head">
+          <div class="card-head-main">
+            <span class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.4 13.6a4 4 0 0 0 5.7 0l2.7-2.7a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M13.6 10.4a4 4 0 0 0-5.7 0l-2.7 2.7a4 4 0 0 0 5.7 5.7l1.3-1.3"/>
+              </svg>
+            </span>
+            <div>
+              <h2 class="card-title" id="addrTitle">我的访问地址</h2>
+              <p class="card-sub">每个端口映射对应一个专属地址；复制后即可访问对应的本机服务。</p>
+            </div>
+          </div>
+        </div>
+        <ul class="addr-list" id="addressList" aria-label="访问地址列表"></ul>
+      </section>
+
+      <div class="grid">
+        <section class="card" aria-labelledby="wlTitle">
+          <div class="card-head">
+            <div class="card-head-main">
+              <span class="icon-tile icon-tile--green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3.2 19 6v5.4c0 4.4-2.9 7.9-7 9.4-4.1-1.5-7-5-7-9.4V6l7-2.8Z"/><path d="m8.8 11.8 2.3 2.3 4.2-4.5"/>
+                </svg>
+              </span>
+              <div>
+                <h2 class="card-title" id="wlTitle">IP 白名单 <span class="count-pill" id="wlCount" title="当前规则数量">0</span></h2>
+                <p class="card-sub">只有命中白名单的来源 IP 才能访问端口映射；管理后台不受白名单限制。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-panel">
+            <form id="whitelistForm" novalidate autocomplete="off">
+              <div class="form-row">
+                <label class="field field--spec" for="wlSpec">
+                  <span class="field-label">IP 或 CIDR</span>
+                  <input class="input mono" id="wlSpec" name="spec" type="text" placeholder="203.0.113.10 或 203.0.113.0/24" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" aria-describedby="wlError">
+                </label>
+                <label class="field field--note" for="wlNote">
+                  <span class="field-label">备注 <span class="optional">选填</span></span>
+                  <input class="input" id="wlNote" name="note" type="text" placeholder="例如：办公室出口" autocomplete="off">
+                </label>
+                <button type="submit" class="btn btn-primary form-submit" id="wlSubmit">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.2v13.6M5.2 12h13.6"/></svg>
+                  <span class="label">添加</span>
+                </button>
+              </div>
+              <p class="form-error" id="wlError" role="alert" hidden></p>
+            </form>
+          </div>
+
+          <ul class="list" id="whitelistList" aria-label="白名单规则列表"></ul>
+        </section>
+
+        <section class="card" aria-labelledby="mapTitle">
+          <div class="card-head">
+            <div class="card-head-main">
+              <span class="icon-tile icon-tile--coral" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3.4" y="4.4" width="17.2" height="6.6" rx="2.2"/><rect x="3.4" y="13" width="17.2" height="6.6" rx="2.2"/><path d="M7 7.7h.01M7 16.3h.01"/>
+                </svg>
+              </span>
+              <div>
+                <h2 class="card-title" id="mapTitle">端口映射 <span class="count-pill" id="mapCount" title="当前映射数量">0</span></h2>
+                <p class="card-sub">将本机 127.0.0.1:&lt;targetPort&gt; 映射为专属地址；系统为每条映射分配 tunnelPort（20000–29999），建立 ssh -R 反向隧道后生效。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-panel">
+            <form id="mappingForm" novalidate autocomplete="off">
+              <div class="form-row">
+                <label class="field field--alias" for="mapAlias">
+                  <span class="field-label">别名</span>
+                  <input class="input mono" id="mapAlias" name="alias" type="text" placeholder="例如 nas" maxlength="32" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="mapError">
+                </label>
+                <label class="field field--port" for="mapPort">
+                  <span class="field-label">本机目标端口</span>
+                  <span class="port-input">
+                    <span class="port-prefix" aria-hidden="true">127.0.0.1:</span>
+                    <input id="mapPort" name="port" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="8080" maxlength="5" autocomplete="off">
+                  </span>
+                </label>
+                <label class="field field--proto" for="mapProtocol">
+                  <span class="field-label">协议</span>
+                  <select class="input" id="mapProtocol" name="protocol">
+                    <option value="http">HTTP</option>
+                    <option value="ws">WebSocket</option>
+                  </select>
+                </label>
+                <label class="field field--note" for="mapNote">
+                  <span class="field-label">备注 <span class="optional">选填</span></span>
+                  <input class="input" id="mapNote" name="note" type="text" placeholder="例如：NAS 管理页" autocomplete="off">
+                </label>
+                <button type="submit" class="btn btn-primary form-submit" id="mapSubmit">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.2v13.6M5.2 12h13.6"/></svg>
+                  <span class="label">添加</span>
+                </button>
+              </div>
+              <p class="form-error" id="mapError" role="alert" hidden></p>
+            </form>
+          </div>
+
+          <ul class="list" id="mappingList" aria-label="端口映射列表"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="toastRoot" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

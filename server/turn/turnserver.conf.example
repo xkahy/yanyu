@@ -1,0 +1,25 @@
+# 妍宇远程 —— coturn 配置示例（STUN + TURN，UDP/TCP 3478）
+# 复制为 /etc/turnserver.conf，按实际环境修改；不要提交真实凭据。
+# 说明：1:1 NAT 的 VPS 上 listening-ip 可写内网地址，external-ip=公网/内网。
+
+listening-ip=0.0.0.0
+listening-port=3478
+
+# 1:1 NAT 时：relay-ip 为内网地址，external-ip 为 公网地址/内网地址
+relay-ip=10.0.0.2
+external-ip=203.0.113.10/10.0.0.2
+
+# TURN 中继端口范围（UDP），需在云安全组/防火墙放行
+min-port=49200
+max-port=49250
+
+fingerprint
+lt-cred-mech
+realm=remote.example.com
+user=REPLACE_TURN_USER:REPLACE_TURN_PASSWORD
+
+no-cli
+no-tls
+no-dtls
+no-multicast-peers
+stale-nonce=600

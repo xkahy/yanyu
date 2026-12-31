@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 1.5.64：播放器「画质」底部弹层 slide-up 动画（200ms 进 / 180ms 出） -->
+    <style name="PlayerQualitySheetAnim" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/player_sheet_in</item>
+        <item name="android:windowExitAnimation">@anim/player_sheet_out</item>
+    </style>
+</resources>

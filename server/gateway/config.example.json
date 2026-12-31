@@ -1,0 +1,23 @@
+{
+  "listenHost": "127.0.0.1",
+  "adminPort": 8090,
+  "adminUser": "admin",
+  "passwordSalt": "REPLACE_WITH_SALT_HEX",
+  "passwordHash": "REPLACE_WITH_SCRYPT_HASH_HEX",
+  "sessionSecret": "REPLACE_WITH_RANDOM_SECRET",
+  "sessionTtlSec": 43200,
+  "cookieName": "xk_session",
+  "stateDir": "/var/lib/xk-gateway",
+  "adminUrl": "https://remote.example.com/gateway-admin/",
+  "apps": [
+    { "name": "示例应用", "url": "https://remote.example.com/operator/gzs/" }
+  ],
+  "routes": [
+    { "name": "gzs", "port": 18080, "upstream": "127.0.0.1:20000", "json": false, "guacSso": false }
+  ],
+  "tcpListenHost": "127.0.0.1",
+  "tcpRoutes": [
+    { "name": "tcp-example", "port": 18081, "upstream": "127.0.0.1:20001" }
+  ],
+  "guacSso": { "username": "REPLACE_GUAC_USER", "password": "REPLACE_GUAC_PASSWORD" }
+}

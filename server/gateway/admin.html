@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XS 访问控制台</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, #17304a 0%, #0f1419 45%, #0b1016 100%);
+    color: #e6edf3;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 28px 18px 60px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .logo { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #38bdf8); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: #fff; }
+  .brand h1 { font-size: 20px; margin: 0; }
+  .brand p { margin: 2px 0 0; color: #8fa3b8; font-size: 12px; }
+  .card { background: rgba(22, 29, 38, 0.92); border: 1px solid #2a3441; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .card h2 { font-size: 15px; margin: 0 0 12px; color: #cfe0f2; font-weight: 600; letter-spacing: .3px; }
+  .muted { color: #8fa3b8; font-size: 13px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .ip-big { font-size: 30px; font-weight: 700; color: #7cc4ff; margin: 6px 0 4px; word-break: break-all; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .grow { flex: 1 1 220px; }
+  input[type=text], input[type=password] {
+    width: 100%; padding: 11px 13px; background: #0b1016; border: 1px solid #2a3441; border-radius: 10px;
+    color: #e6edf3; font-size: 14px; outline: none;
+  }
+  input:focus { border-color: #3b82f6; }
+  button {
+    padding: 11px 16px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font-size: 14px;
+    cursor: pointer; font-weight: 600; white-space: nowrap;
+  }
+  button:hover { background: #1d4ed8; }
+  button.ghost { background: #1c2632; color: #cfe0f2; border: 1px solid #2a3441; }
+  button.ghost:hover { background: #243140; }
+  button.danger { background: #7f1d1d; }
+  button.danger:hover { background: #991b1b; }
+  button:disabled { opacity: .55; cursor: default; }
+  .login-box { max-width: 420px; margin: 8vh auto 0; }
+  .msg { min-height: 20px; font-size: 13px; margin-top: 10px; color: #f87171; }
+  .msg.ok { color: #4ade80; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #14351f; color: #4ade80; font-size: 12px; border: 1px solid #1f5c34; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #222c38; vertical-align: top; }
+  th { color: #8fa3b8; font-weight: 600; font-size: 12px; text-transform: none; }
+  tr:last-child td { border-bottom: 0; }
+  .table-wrap { max-height: 360px; overflow: auto; border: 1px solid #222c38; border-radius: 10px; }
+  .table-wrap table th { position: sticky; top: 0; background: #131a22; }
+  .apps a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px; background: #132030; color: #9ecbff; text-decoration: none; border: 1px solid #23364d; font-size: 13px; }
+  .apps a:hover { background: #1a2c42; }
+  .err { color: #f87171; } .ok { color: #4ade80; }
+  .hint { font-size: 12px; color: #71859a; margin-top: 8px; line-height: 1.6; }
+  .section-gap { margin-top: 22px; }
+  .warnbox { background: #1b2330; border: 1px dashed #31465e; color: #9fb0c3; border-radius: 10px; padding: 12px 14px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+
+<script>
+(function () {
+  var state = null;
+  var root = document.getElementById('root');
+  var APP_BASE = location.pathname.replace(/\/+$/, '');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtTime(ts) {
+    if (!ts) return '-';
+    var d = new Date(ts);
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  async function api(path, opts) {
+    opts = opts || {};
+    var headers = Object.assign({ 'Content-Type': 'application/json', 'X-Requested-With': 'xk-auth' }, opts.headers || {});
+    var r = await fetch(APP_BASE + path, Object.assign({}, opts, { headers: headers, credentials: 'same-origin' }));
+    var data = null;
+    try { data = await r.json(); } catch (e) {}
+    return { status: r.status, data: data || {} };
+  }
+
+  function renderLogin(message) {
+    root.innerHTML =
+      '<div class="login-box">' +
+      '<div class="brand"><div class="logo">XK</div><div><h1>XS 访问控制台</h1><p>登录后管理访问白名单</p></div></div>' +
+      '<div class="card">' +
+      '<h2>管理员登录</h2>' +
+      '<form id="loginForm">' +
+      '<div style="margin-bottom:10px"><input id="username" type="text" placeholder="账号" autocomplete="username" required></div>' +
+      '<div style="margin-bottom:10px"><input id="password" type="password" placeholder="密码" autocomplete="current-password" required></div>' +
+      '<button type="submit" style="width:100%">登 录</button>' +
+      '</form>' +
+      '<div class="msg" id="loginMsg">' + esc(message || '') + '</div>' +
+      '<div class="hint">登录后系统会自动识别你当前登录的出口 IP，可一键加入白名单。只有白名单内的 IP 才能访问工作台、API 网关与 ComfyUI。</div>' +
+      '</div></div>';
+    var form = document.getElementById('loginForm');
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button');
+      btn.disabled = true;
+      var res = await api('/api/login', {
+        method: 'POST',
+        body: JSON.stringify({
+          username: document.getElementById('username').value,
+          password: document.getElementById('password').value
+        })
+      });
+      btn.disabled = false;
+      if (res.status === 200 && res.data.ok) {
+        await loadState();
+      } else {
+        var m = document.getElementById('loginMsg');
+        m.textContent = (res.data && res.data.message) || '登录失败';
+      }
+    });
+  }
+
+  function renderDashboard() {
+    var appOrigin = location.protocol + '//' + location.hostname;
+    var apps = (state.apps || []).map(function (a) {
+      var url = a.url ? (a.url.indexOf('http') === 0 ? a.url : appOrigin + a.url) : (location.protocol + '//' + location.hostname + ':' + a.port);
+      return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(a.name) + '</a>';
+    }).join('');
+
+    var tcpRows = (state.tcpRoutes || []).map(function (t) {
+      return '<div class="row" style="margin-bottom:6px"><span class="mono" style="color:#7cc4ff">' + esc(location.hostname + ':' + t.port) + '</span><span class="muted">' + esc(t.name || '') + ' · 仅白名单 IP 可直连</span></div>';
+    }).join('');
+
+    var wlRows = (state.whitelist || []).map(function (e) {
+      return '<tr>' +
+        '<td class="mono">' + esc(e.target) + '</td>' +
+        '<td>' + esc(e.note || '') + '</td>' +
+        '<td>' + esc(fmtTime(e.createdAt)) + '</td>' +
+        '<td>' + esc(e.createdIp || '') + '</td>' +
+        '<td><button class="danger" data-del="' + esc(e.id) + '">删除</button></td>' +
+        '</tr>';
+    }).join('');
+    if (!wlRows) wlRows = '<tr><td colspan="5" class="muted">白名单为空，所有外部 IP 都会被拦截。</td></tr>';
+
+    var blockedRows = (state.blockedLogs || []).slice(0, 40).map(function (l) {
+      return '<tr>' +
+        '<td>' + esc(fmtTime(l.t)) + '</td>' +
+        '<td class="mono">' + esc(l.ip) + '</td>' +
+        '<td>' + esc(l.route || '') + '</td>' +
+        '<td>' + esc(l.method || '') + ' ' + esc(l.path || '') + '</td>' +
+        '<td>' + esc((l.ua || '').slice(0, 40)) + '</td>' +
+        '</tr>';
+    }).join('');
+    if (!blockedRows) blockedRows = '<tr><td colspan="5" class="muted">暂无被拦截记录。</td></tr>';
+
+    var loginRows = (state.loginLogs || []).slice(0, 20).map(function (l) {
+      return '<tr>' +
+        '<td>' + esc(fmtTime(l.t)) + '</td>' +
+        '<td class="mono">' + esc(l.ip) + '</td>' +
+        '<td class="' + (l.ok ? 'ok' : 'err') + '">' + (l.ok ? '成功' : '失败') + '</td>' +
+        '<td>' + esc((l.ua || '').slice(0, 50)) + '</td>' +
+        '</tr>';
+    }).join('');
+    if (!loginRows) loginRows = '<tr><td colspan="4" class="muted">暂无登录记录。</td></tr>';
+
+    root.innerHTML =
+      '<div class="topbar">' +
+      '<div class="brand" style="margin:0"><div class="logo">XK</div><div><h1>XS 访问控制台</h1><p>IP 白名单 · 自动识别登录 IP</p></div></div>' +
+      '<div class="row"><span class="pill">已登录：' + esc(state.user) + '</span><button class="ghost" id="logoutBtn">退出登录</button></div>' +
+      '</div>' +
+
+      '<div class="card">' +
+      '<h2>当前登录 IP（后端自动识别）</h2>' +
+      '<div class="ip-big mono" id="curIp">' + esc(state.currentIp || '未知') + '</div>' +
+      '<div class="muted">登录 IP：<span class="mono">' + esc(state.sessionIp || '') + '</span> · 会话有效期至 ' + esc(fmtTime(state.expiresAt * 1000)) + '</div>' +
+      '<div class="row" style="margin-top:14px">' +
+      '<input type="text" class="grow mono" id="quickNote" placeholder="备注（可选，例如：家里宽带 / 公司出口）" maxlength="60">' +
+      '<button id="addSelfBtn">把当前 IP 加入白名单</button>' +
+      '</div>' +
+      '<div class="hint">这里显示的 IP 是 Caddy 传过来的真实访问来源；如果你经由代理访问，显示的是代理出口 IP。添加后可以用同一个出口访问其他接口。</div>' +
+      '</div>' +
+
+      '<div class="card">' +
+      '<h2>白名单管理</h2>' +
+      '<form id="wlForm" class="row" style="margin-bottom:12px">' +
+      '<input type="text" class="grow mono" id="wlIp" placeholder="IP 或 CIDR，例如 1.2.3.4 或 1.2.3.0/24" required>' +
+      '<input type="text" class="grow" id="wlNote" placeholder="备注" maxlength="60">' +
+      '<button type="submit">添加</button>' +
+      '</form>' +
+      '<div class="table-wrap"><table><thead><tr><th>IP / 网段</th><th>备注</th><th>添加时间</th><th>添加时 IP</th><th></th></tr></thead><tbody>' + wlRows + '</tbody></table></div>' +
+      '<div class="hint">支持单个 IPv4 / IPv6 与 CIDR 网段。只有命中白名单的 IP 才能访问工作台、API 网关和 ComfyUI；本机回环地址（127.0.0.1）始终放行。</div>' +
+      '</div>' +
+
+      '<div class="card">' +
+      '<h2>接口入口</h2>' +
+      '<div class="row apps">' + apps + '</div>' +
+      '<div class="hint">这些地址不带登录认证，只按来源 IP 放行；不在白名单会看到 403 提示页（API 返回 JSON）。</div>' +
+      '<div class="hint">网页远程桌面：白名单 IP 打开后自动进入，不用再登录 Guacamole；在弹窗里填 Windows 账号 xk 和这台电脑的 Windows 登录密码即可（连接名 Windows Desktop (xk)）。</div>' +
+      '</div>' +
+
+      (tcpRows ? '<div class="card"><h2>直连 TCP 入口</h2>' + tcpRows + '<div class="hint">远程桌面用系统「远程桌面连接」输入上面的地址（带端口）；同样只认白名单 IP。</div></div>' : '') +
+
+      '<div class="card">' +
+      '<h2>最近被拦截的访问</h2>' +
+      '<div class="table-wrap"><table><thead><tr><th>时间</th><th>IP</th><th>入口</th><th>请求</th><th>UA</th></tr></thead><tbody>' + blockedRows + '</tbody></table></div>' +
+      '</div>' +
+
+      '<div class="card">' +
+      '<h2>登录记录</h2>' +
+      '<div class="table-wrap"><table><thead><tr><th>时间</th><th>IP</th><th>结果</th><th>UA</th></tr></thead><tbody>' + loginRows + '</tbody></table></div>' +
+      '</div>';
+
+    document.getElementById('logoutBtn').addEventListener('click', async function () {
+      await api('/api/logout', { method: 'POST', body: '{}' });
+      await loadState();
+    });
+
+    document.getElementById('addSelfBtn').addEventListener('click', async function () {
+      var note = document.getElementById('quickNote').value.trim();
+      var res = await api('/api/whitelist', { method: 'POST', body: JSON.stringify({ ip: state.currentIp, note: note }) });
+      if (res.status === 200 && res.data.ok) { await refresh(); }
+      else { alert((res.data && (res.data.message || res.data.error)) || '添加失败'); }
+    });
+
+    document.getElementById('wlForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var res = await api('/api/whitelist', {
+        method: 'POST',
+        body: JSON.stringify({ ip: document.getElementById('wlIp').value.trim(), note: document.getElementById('wlNote').value.trim() })
+      });
+      if (res.status === 200 && res.data.ok) { await refresh(); }
+      else { alert((res.data && (res.data.message || res.data.error)) || '添加失败'); }
+    });
+
+    var delBtns = root.querySelectorAll('[data-del]');
+    for (var i = 0; i < delBtns.length; i++) {
+      delBtns[i].addEventListener('click', async function (ev) {
+        var id = ev.currentTarget.getAttribute('data-del');
+        var res = await api('/api/whitelist/' + encodeURIComponent(id), { method: 'DELETE' });
+        if (res.status === 200 && res.data.ok) { await refresh(); }
+        else { alert((res.data && (res.data.message || res.data.error)) || '删除失败'); }
+      });
+    }
+  }
+
+  async function refresh() {
+    var res = await api('/api/state');
+    if (res.status === 200 && res.data.ok) {
+      state = res.data;
+      renderDashboard();
+    } else if (res.status === 401) {
+      renderLogin(res.data && res.data.message ? res.data.message : '');
+    } else {
+      renderLogin('加载失败，请稍后重试');
+    }
+  }
+
+  async function loadState() { await refresh(); }
+
+  refresh();
+})();
+</script>
+</body>
+</html>

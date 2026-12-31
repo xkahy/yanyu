@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 应用外部私有目录（getExternalFilesDir）下的更新安装包：.../files/updates/xxx.apk -->
+    <external-files-path name="updates" path="updates/" />
+    <!-- 应用外部私有目录（getExternalFilesDir）根：覆盖 shared/（文件页下载保存的文件）与 upload_* 缓存等 -->
+    <external-files-path name="files" path="." />
+    <!-- 应用内部缓存目录（getCacheDir）根：覆盖 cache/preview/ 等缓存文件（以前缺这条，cacheDir 下的文件生成 content URI 会抛异常） -->
+    <cache-dir name="cache" path="." />
+</paths>

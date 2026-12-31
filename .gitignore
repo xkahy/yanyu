@@ -1,0 +1,9 @@
+build/
+.gradle/
+.dart_tool/
+*.log
+*.bak*
+backup-*/
+.DS_Store
+Thumbs.db
+
